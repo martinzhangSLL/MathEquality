@@ -1,0 +1,566 @@
+{
+  "classes": [
+    {
+      "id": "cls_1776068115428_clczhqxfn",
+      "name": "7年级6班",
+      "studentCount": 45,
+      "students": [
+        {
+          "id": 1,
+          "name": "1号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 2,
+          "name": "2号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 3,
+          "name": "3号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 4,
+          "name": "4号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 5,
+          "name": "5号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 6,
+          "name": "6号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 7,
+          "name": "7号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 8,
+          "name": "8号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 9,
+          "name": "9号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 10,
+          "name": "10号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 11,
+          "name": "11号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 12,
+          "name": "12号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 13,
+          "name": "13号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 14,
+          "name": "14号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 15,
+          "name": "15号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 16,
+          "name": "16号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 17,
+          "name": "17号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 18,
+          "name": "18号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 19,
+          "name": "19号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 20,
+          "name": "20号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 21,
+          "name": "21号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 22,
+          "name": "22号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 23,
+          "name": "23号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 24,
+          "name": "24号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 25,
+          "name": "25号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 26,
+          "name": "26号",
+          "weight": 0,
+          "initialWeight": 1
+        },
+        {
+          "id": 27,
+          "name": "27号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 28,
+          "name": "28号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 29,
+          "name": "29号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 30,
+          "name": "30号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 31,
+          "name": "31号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 32,
+          "name": "32号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 33,
+          "name": "33号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 34,
+          "name": "34号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 35,
+          "name": "35号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 36,
+          "name": "36号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 37,
+          "name": "37号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 38,
+          "name": "38号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 39,
+          "name": "39号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 40,
+          "name": "40号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 41,
+          "name": "41号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 42,
+          "name": "42号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 43,
+          "name": "43号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 44,
+          "name": "44号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 45,
+          "name": "45号",
+          "weight": 1,
+          "initialWeight": 1
+        }
+      ]
+    },
+    {
+      "id": "cls_1776068217526_w2yqka6xx",
+      "name": "7年级4班",
+      "studentCount": 46,
+      "students": [
+        {
+          "id": 1,
+          "name": "1号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 2,
+          "name": "2号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 3,
+          "name": "3号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 4,
+          "name": "4号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 5,
+          "name": "5号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 6,
+          "name": "6号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 7,
+          "name": "7号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 8,
+          "name": "8号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 9,
+          "name": "9号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 10,
+          "name": "10号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 11,
+          "name": "11号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 12,
+          "name": "12号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 13,
+          "name": "13号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 14,
+          "name": "14号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 15,
+          "name": "15号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 16,
+          "name": "16号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 17,
+          "name": "17号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 18,
+          "name": "18号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 19,
+          "name": "19号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 20,
+          "name": "20号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 21,
+          "name": "21号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 22,
+          "name": "22号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 23,
+          "name": "23号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 24,
+          "name": "24号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 25,
+          "name": "25号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 26,
+          "name": "26号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 27,
+          "name": "27号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 28,
+          "name": "28号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 29,
+          "name": "29号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 30,
+          "name": "30号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 31,
+          "name": "31号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 32,
+          "name": "32号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 33,
+          "name": "33号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 34,
+          "name": "34号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 35,
+          "name": "35号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 36,
+          "name": "36号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 37,
+          "name": "37号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 38,
+          "name": "38号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 39,
+          "name": "39号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 40,
+          "name": "40号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 41,
+          "name": "41号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 42,
+          "name": "42号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 43,
+          "name": "43号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 44,
+          "name": "44号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 45,
+          "name": "45号",
+          "weight": 1,
+          "initialWeight": 1
+        },
+        {
+          "id": 46,
+          "name": "46号",
+          "weight": 1,
+          "initialWeight": 1
+        }
+      ]
+    }
+  ],
+  "currentClassId": "cls_1776068115428_clczhqxfn",
+  "version": 1
+}
