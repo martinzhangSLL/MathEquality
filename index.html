@@ -32,6 +32,206 @@
 </head>
 <body>
   <div id="app"></div>
-  <script></script>
+  <script>
+    // DataStore - 数据管理层
+    const DataStore = {
+      STORAGE_KEY: 'classroom-selector-data',
+
+      // 默认数据结构
+      getDefaultData() {
+        return {
+          classes: [],
+          currentClassId: null,
+          version: 1
+        };
+      },
+
+      // 从 localStorage 加载数据
+      load() {
+        try {
+          const raw = localStorage.getItem(this.STORAGE_KEY);
+          if (raw) {
+            return JSON.parse(raw);
+          }
+        } catch (e) {
+          console.warn('加载数据失败:', e);
+        }
+        return this.getDefaultData();
+      },
+
+      // 保存数据到 localStorage
+      save(data) {
+        try {
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          console.error('保存数据失败:', e);
+        }
+      },
+
+      // 生成 UUID
+      generateId() {
+        return 'cls_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+      },
+
+      // 创建班级
+      createClass(name, studentCount) {
+        const data = this.load();
+        const students = [];
+        for (let i = 1; i <= studentCount; i++) {
+          students.push({
+            id: i,
+            name: i + '号',
+            weight: 1,
+            initialWeight: 1
+          });
+        }
+        const newClass = {
+          id: this.generateId(),
+          name: name,
+          studentCount: studentCount,
+          students: students
+        };
+        data.classes.push(newClass);
+        this.save(data);
+        return newClass;
+      },
+
+      // 更新班级
+      updateClass(classId, name, studentCount) {
+        const data = this.load();
+        const cls = data.classes.find(c => c.id === classId);
+        if (cls) {
+          cls.name = name;
+          // 如果学号数量变化，需要重建学生数组
+          if (cls.studentCount !== studentCount) {
+            const oldStudents = cls.students;
+            cls.studentCount = studentCount;
+            cls.students = [];
+            for (let i = 1; i <= studentCount; i++) {
+              const old = oldStudents.find(s => s.id === i);
+              cls.students.push({
+                id: i,
+                name: i + '号',
+                weight: old ? old.weight : 1,
+                initialWeight: old ? old.initialWeight : 1
+              });
+            }
+          }
+          this.save(data);
+        }
+        return cls;
+      },
+
+      // 删除班级
+      deleteClass(classId) {
+        const data = this.load();
+        data.classes = data.classes.filter(c => c.id !== classId);
+        if (data.currentClassId === classId) {
+          data.currentClassId = data.classes[0]?.id || null;
+        }
+        this.save(data);
+      },
+
+      // 获取所有班级
+      getAllClasses() {
+        return this.load().classes;
+      },
+
+      // 获取当前班级
+      getCurrentClass() {
+        const data = this.load();
+        return data.classes.find(c => c.id === data.currentClassId) || null;
+      },
+
+      // 设置当前班级
+      setCurrentClass(classId) {
+        const data = this.load();
+        data.currentClassId = classId;
+        this.save(data);
+      },
+
+      // 更新学号权重
+      updateStudentWeight(classId, studentId, weight) {
+        const data = this.load();
+        const cls = data.classes.find(c => c.id === classId);
+        if (cls) {
+          const student = cls.students.find(s => s.id === studentId);
+          if (student) {
+            student.weight = weight;
+            student.initialWeight = weight;
+            this.save(data);
+          }
+        }
+      },
+
+      // 抽取后权重减1
+      decrementWeight(classId, studentId) {
+        const data = this.load();
+        const cls = data.classes.find(c => c.id === classId);
+        if (cls) {
+          const student = cls.students.find(s => s.id === studentId);
+          if (student && student.weight > 0) {
+            student.weight -= 1;
+            this.save(data);
+          }
+        }
+      },
+
+      // 重置当前班级权重
+      resetCurrentClass() {
+        const data = this.load();
+        const cls = data.classes.find(c => c.id === data.currentClassId);
+        if (cls) {
+          cls.students.forEach(s => {
+            s.weight = s.initialWeight;
+          });
+          this.save(data);
+        }
+      },
+
+      // 导出数据为 JSON 字符串
+      exportData() {
+        const data = this.load();
+        return JSON.stringify(data, null, 2);
+      },
+
+      // 从 JSON 导入数据
+      importData(jsonStr) {
+        try {
+          const data = JSON.parse(jsonStr);
+          if (data.classes && Array.isArray(data.classes)) {
+            this.save(data);
+            return true;
+          }
+        } catch (e) {
+          console.error('导入数据失败:', e);
+        }
+        return false;
+      },
+
+      // 尝试从 data.json 加载初始数据
+      async tryLoadFromDataJson() {
+        const data = this.load();
+        // 如果已有数据，无需加载
+        if (data.classes && data.classes.length > 0) {
+          return false;
+        }
+
+        try {
+          const response = await fetch('./data.json');
+          if (response.ok) {
+            const externalData = await response.json();
+            if (externalData.classes && Array.isArray(externalData.classes)) {
+              this.save(externalData);
+              return true;
+            }
+          }
+        } catch (e) {
+          // data.json 不存在或加载失败，忽略
+        }
+        return false;
+      }
+    };
+  </script>
 </body>
 </html>
