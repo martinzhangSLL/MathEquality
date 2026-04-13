@@ -265,6 +265,170 @@
       flex: 1;
       min-width: 100px;
     }
+
+    /* 学号网格区域 */
+    .student-grid-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .current-class-label {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      color: var(--text-secondary);
+    }
+
+    .current-class-label strong {
+      color: var(--color-available);
+    }
+
+    /* 自适应网格 */
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+      gap: 12px;
+      padding: 20px;
+      background: rgba(255,255,255,0.02);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+    }
+
+    /* 学号方格 */
+    .student-cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .student-cell.available {
+      background: var(--color-available);
+      color: #000;
+      box-shadow: 0 2px 4px rgba(255, 152, 0, 0.3);
+    }
+
+    .student-cell.used {
+      background: var(--color-used);
+      color: #fff;
+      box-shadow: 0 2px 4px rgba(33, 150, 243, 0.3);
+    }
+
+    .student-cell.selected {
+      background: var(--color-selected) !important;
+      color: #000 !important;
+      box-shadow: 0 0 20px rgba(255, 235, 59, 0.8);
+      transform: scale(1.1);
+      z-index: 10;
+    }
+
+    .student-cell:not(.available):not(.used):not(.selected) {
+      background: #444;
+      color: var(--text-primary);
+    }
+
+    .student-cell:hover:not(.selected) {
+      transform: scale(1.05);
+    }
+
+    /* 控制栏 */
+    .control-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      background: rgba(255,255,255,0.02);
+      border-radius: var(--radius);
+    }
+
+    .control-bar .btn {
+      min-width: 120px;
+      padding: 14px 24px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .btn-start {
+      background: #4CAF50;
+      color: #fff;
+    }
+
+    .btn-start:hover {
+      background: #66BB6A;
+    }
+
+    .btn-end {
+      background: #f44336;
+      color: #fff;
+    }
+
+    .btn-end:hover {
+      background: #e57373;
+    }
+
+    .btn-reset {
+      background: #444;
+      color: var(--text-primary);
+    }
+
+    /* 无班级提示 */
+    .no-class-tip {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-secondary);
+    }
+
+    .no-class-tip p {
+      margin-bottom: 16px;
+    }
+
+    /* 权重设置弹窗 */
+    .weight-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      background: var(--bg-panel);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.2s ease;
+    }
+
+    .weight-modal.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .weight-modal h3 {
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+
+    .weight-modal input {
+      width: 80px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 1.2rem;
+    }
+
+    .weight-modal-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      justify-content: flex-end;
+    }
   </style>
 </head>
 <body>
@@ -469,6 +633,430 @@
         return false;
       }
     };
+
+    // App - UI 渲染层
+    const App = {
+      isDrawing: false,
+      drawInterval: null,
+      selectedStudentId: null,
+
+      // 渲染整个应用
+      render() {
+        const container = document.getElementById('app');
+        container.innerHTML = `
+          <div class="app-container">
+            <div class="main-area">
+              <div class="top-bar">
+                <h1>🎯 课堂随机点名</h1>
+                <button class="settings-btn" onclick="App.toggleDrawer()">⚙️ 设置</button>
+              </div>
+              <div class="student-grid-container" id="grid-container">
+                ${this.renderGrid()}
+              </div>
+              <div class="control-bar">
+                ${this.renderControls()}
+              </div>
+            </div>
+          </div>
+
+          <div class="drawer-overlay" id="drawer-overlay" onclick="App.closeDrawer()"></div>
+          <div class="drawer-panel" id="drawer-panel">
+            <div class="drawer-header">
+              <h2>⚙️ 设置</h2>
+              <button class="drawer-close" onclick="App.closeDrawer()">&times;</button>
+            </div>
+            <div class="drawer-content">
+              ${this.renderDrawerContent()}
+            </div>
+          </div>
+
+          <div class="weight-modal" id="weight-modal">
+            <h3>设置权重</h3>
+            <div class="form-group">
+              <input type="number" id="weight-input" min="0" value="1">
+            </div>
+            <div class="weight-modal-buttons">
+              <button class="btn btn-secondary" onclick="App.closeWeightModal()">取消</button>
+              <button class="btn btn-primary" onclick="App.saveWeight()">保存</button>
+            </div>
+          </div>
+        `;
+
+        // 如果有当前班级，自动打开设置
+        const currentClass = DataStore.getCurrentClass();
+        if (!currentClass && DataStore.getAllClasses().length === 0) {
+          this.openDrawer();
+        }
+      },
+
+      // 渲染学号网格
+      renderGrid() {
+        const currentClass = DataStore.getCurrentClass();
+
+        if (!currentClass) {
+          return `
+            <div class="no-class-tip">
+              <p>📚 还没有创建班级</p>
+              <button class="btn btn-primary" onclick="App.openDrawer()">去创建班级</button>
+            </div>
+          `;
+        }
+
+        const students = currentClass.students || [];
+        const className = currentClass.name;
+
+        return `
+          <div class="current-class-label">
+            当前班级：<strong>${className}</strong>，共 ${students.length} 名学生
+          </div>
+          <div class="student-grid">
+            ${students.map(s => this.renderStudentCell(s)).join('')}
+          </div>
+        `;
+      },
+
+      // 渲染单个学号方格
+      renderStudentCell(student) {
+        let stateClass = 'available';
+        if (student.weight <= 0) {
+          stateClass = 'used';
+        }
+        if (this.selectedStudentId === student.id && this.isDrawing) {
+          stateClass = 'selected';
+        }
+
+        return `
+          <div class="student-cell ${stateClass}"
+               data-id="${student.id}"
+               onclick="App.onCellClick(${student.id}, event)">
+            ${student.name}
+          </div>
+        `;
+      },
+
+      // 渲染控制按钮
+      renderControls() {
+        const currentClass = DataStore.getCurrentClass();
+        const disabled = currentClass ? '' : 'disabled';
+        const hasStudents = currentClass && currentClass.students.some(s => s.weight > 0);
+
+        return `
+          <button class="btn btn-start" onclick="App.startDraw()" ${disabled} ${!hasStudents ? 'disabled' : ''}>
+            ${this.isDrawing ? '停止' : '开始'}
+          </button>
+          <button class="btn btn-reset" onclick="App.resetWeights()" ${disabled}>
+            🔄 重置
+          </button>
+          <button class="btn btn-secondary" onclick="App.exportData()" ${disabled}>
+            📤 导出
+          </button>
+          <button class="btn btn-secondary" onclick="App.importData()" ${disabled}>
+            📥 导入
+          </button>
+        `;
+      },
+
+      // 渲染抽屉内容
+      renderDrawerContent() {
+        const classes = DataStore.getAllClasses();
+        const currentClass = DataStore.getCurrentClass();
+
+        return `
+          <div class="drawer-section">
+            <h3>🏫 班级管理</h3>
+            <div class="form-group">
+              <label>班级名称</label>
+              <input type="text" id="class-name-input" placeholder="例如：初一(1)班">
+            </div>
+            <div class="form-group">
+              <label>学号数量</label>
+              <input type="number" id="class-count-input" placeholder="例如：30" min="1">
+            </div>
+            <div class="action-buttons">
+              <button class="btn btn-primary" onclick="App.createClass()">➕ 新建</button>
+            </div>
+          </div>
+
+          <div class="drawer-section">
+            <h3>📋 班级列表</h3>
+            <div class="class-list">
+              ${classes.length === 0 ? '<p style="color:var(--text-secondary)">暂无班级</p>' : ''}
+              ${classes.map(cls => `
+                <div class="class-item ${cls.id === currentClass?.id ? 'active' : ''}"
+                     onclick="App.selectClass('${cls.id}')">
+                  <div>
+                    <div class="class-item-name">${cls.name}</div>
+                    <div class="class-item-count">${cls.studentCount} 名学生</div>
+                  </div>
+                  <div class="class-item-actions">
+                    <button onclick="event.stopPropagation(); App.editClass('${cls.id}')">✏️</button>
+                    <button onclick="event.stopPropagation(); App.deleteClass('${cls.id}')">🗑️</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="drawer-section">
+            <h3>💡 使用说明</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6;">
+              1. 创建或选择一个班级<br>
+              2. 点击方格可设置权重<br>
+              3. 点击"开始"进行抽取<br>
+              4. 抽中的学号权重-1<br>
+              5. 权重为0时不再参与抽取
+            </p>
+          </div>
+        `;
+      },
+
+      // 切换抽屉
+      toggleDrawer() {
+        const overlay = document.getElementById('drawer-overlay');
+        const panel = document.getElementById('drawer-panel');
+        overlay.classList.toggle('open');
+        panel.classList.toggle('open');
+      },
+
+      openDrawer() {
+        document.getElementById('drawer-overlay').classList.add('open');
+        document.getElementById('drawer-panel').classList.add('open');
+      },
+
+      closeDrawer() {
+        document.getElementById('drawer-overlay').classList.remove('open');
+        document.getElementById('drawer-panel').classList.remove('open');
+        this.render();
+      },
+
+      // 班级管理
+      createClass() {
+        const nameInput = document.getElementById('class-name-input');
+        const countInput = document.getElementById('class-count-input');
+        const name = nameInput.value.trim();
+        const count = parseInt(countInput.value, 10);
+
+        if (!name) {
+          alert('请输入班级名称');
+          return;
+        }
+        if (!count || count < 1) {
+          alert('请输入有效的学号数量');
+          return;
+        }
+
+        const newClass = DataStore.createClass(name, count);
+        DataStore.setCurrentClass(newClass.id);
+        nameInput.value = '';
+        countInput.value = '';
+        this.render();
+      },
+
+      editClass(classId) {
+        const cls = DataStore.getAllClasses().find(c => c.id === classId);
+        if (!cls) return;
+
+        const name = prompt('修改班级名称：', cls.name);
+        if (name === null) return;
+
+        const count = prompt('修改学号数量：', cls.studentCount);
+        if (count === null) return;
+
+        DataStore.updateClass(classId, name, parseInt(count, 10));
+        this.render();
+      },
+
+      deleteClass(classId) {
+        if (!confirm('确定要删除这个班级吗？')) return;
+        DataStore.deleteClass(classId);
+        this.render();
+      },
+
+      selectClass(classId) {
+        DataStore.setCurrentClass(classId);
+        this.render();
+      },
+
+      // 学号方格点击 - 设置权重
+      currentEditingStudentId: null,
+
+      onCellClick(studentId, event) {
+        // 如果正在抽取中，不响应点击
+        if (this.isDrawing) return;
+
+        const currentClass = DataStore.getCurrentClass();
+        if (!currentClass) return;
+
+        const student = currentClass.students.find(s => s.id === studentId);
+        if (!student) return;
+
+        this.currentEditingStudentId = studentId;
+        document.getElementById('weight-input').value = student.weight;
+        document.getElementById('weight-modal').classList.add('open');
+      },
+
+      closeWeightModal() {
+        document.getElementById('weight-modal').classList.remove('open');
+        this.currentEditingStudentId = null;
+      },
+
+      saveWeight() {
+        const weight = parseInt(document.getElementById('weight-input').value, 10);
+        if (isNaN(weight) || weight < 0) {
+          alert('请输入有效的权重值（≥0）');
+          return;
+        }
+
+        const currentClass = DataStore.getCurrentClass();
+        if (currentClass && this.currentEditingStudentId !== null) {
+          DataStore.updateStudentWeight(currentClass.id, this.currentEditingStudentId, weight);
+        }
+
+        this.closeWeightModal();
+        this.render();
+      },
+
+      // 导出数据
+      exportData() {
+        const json = DataStore.exportData();
+        const blob = new Blob([json], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'classroom-data.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      },
+
+      // 导入数据
+      importData() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.json';
+        input.onchange = (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const content = e.target.result;
+            if (DataStore.importData(content)) {
+              alert('导入成功！');
+              this.render();
+            } else {
+              alert('导入失败，请检查文件格式！');
+            }
+          };
+          reader.readAsText(file);
+        };
+        input.click();
+      },
+
+      // 重置权重
+      resetWeights() {
+        if (!confirm('确定要重置所有学号的权重吗？')) return;
+        DataStore.resetCurrentClass();
+        this.render();
+      },
+
+      // 开始抽取
+      startDraw() {
+        if (this.isDrawing) {
+          this.stopDraw();
+          return;
+        }
+
+        const currentClass = DataStore.getCurrentClass();
+        if (!currentClass) return;
+
+        const availableStudents = currentClass.students.filter(s => s.weight > 0);
+        if (availableStudents.length === 0) {
+          alert('没有可参与抽取的学生！');
+          return;
+        }
+
+        this.isDrawing = true;
+        this.renderControls();
+
+        // 抽取动画 - 由快渐慢
+        let currentIndex = 0;
+        let remainingSteps = 15; // 总步数
+        let intervalTime = 50;    // 初始间隔(ms)
+
+        const animate = () => {
+          // 更新当前高亮
+          currentIndex = (currentIndex + 1) % availableStudents.length;
+          this.selectedStudentId = availableStudents[currentIndex].id;
+
+          // 更新方格高亮
+          document.querySelectorAll('.student-cell').forEach(cell => {
+            cell.classList.remove('selected');
+            if (parseInt(cell.dataset.id) === this.selectedStudentId) {
+              cell.classList.add('selected');
+            }
+          });
+
+          remainingSteps--;
+
+          if (remainingSteps <= 0) {
+            // 抽取结束
+            this.stopDraw();
+            this.confirmSelection(availableStudents[currentIndex]);
+            return;
+          }
+
+          // 指数衰减控制速度
+          intervalTime = 50 + (3000 - 50) * (1 - Math.exp(-remainingSteps / 5));
+
+          this.drawInterval = setTimeout(animate, intervalTime);
+        };
+
+        animate();
+      },
+
+      // 停止抽取
+      stopDraw() {
+        this.isDrawing = false;
+        if (this.drawInterval) {
+          clearTimeout(this.drawInterval);
+          this.drawInterval = null;
+        }
+
+        // 移除选中状态
+        document.querySelectorAll('.student-cell.selected').forEach(cell => {
+          cell.classList.remove('selected');
+        });
+
+        this.selectedStudentId = null;
+        this.renderControls();
+      },
+
+      // 确认选中结果
+      confirmSelection(student) {
+        const currentClass = DataStore.getCurrentClass();
+        if (currentClass && student) {
+          DataStore.decrementWeight(currentClass.id, student.id);
+        }
+
+        // 显示结果
+        setTimeout(() => {
+          alert(`🎉 抽中学号：${student.name}`);
+          this.render();
+        }, 100);
+      }
+    };
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 尝试从 data.json 加载初始数据
+      await DataStore.tryLoadFromDataJson();
+
+      // 如果没有当前班级但有数据，设置第一个班级为当前
+      const data = DataStore.load();
+      if (!data.currentClassId && data.classes.length > 0) {
+        DataStore.setCurrentClass(data.classes[0].id);
+      }
+
+      App.render();
+    });
   </script>
-</body>
-</html>
