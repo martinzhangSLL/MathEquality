@@ -28,6 +28,243 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
+
+    /* 布局 */
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    /* 顶部栏 */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .top-bar h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .settings-btn {
+      background: var(--bg-panel);
+      border: 1px solid #444;
+      color: var(--text-primary);
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .settings-btn:hover {
+      background: #3D3D3D;
+    }
+
+    /* 抽屉面板 */
+    .drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 100;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      left: -320px;
+      width: 320px;
+      height: 100%;
+      background: var(--bg-panel);
+      box-shadow: var(--shadow);
+      transition: left 0.3s ease;
+      z-index: 101;
+      overflow-y: auto;
+    }
+
+    .drawer-panel.open {
+      left: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid #444;
+    }
+
+    .drawer-header h2 {
+      font-size: 1.1rem;
+    }
+
+    .drawer-close {
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .drawer-content {
+      padding: 20px;
+    }
+
+    .drawer-section {
+      margin-bottom: 24px;
+    }
+
+    .drawer-section h3 {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* 表单元素 */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      background: #1E1E1E;
+      border: 1px solid #444;
+      border-radius: var(--radius);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--color-available);
+    }
+
+    /* 按钮样式 */
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--color-available);
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      background: #FFB74D;
+    }
+
+    .btn-secondary {
+      background: #444;
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: #555;
+    }
+
+    .btn-danger {
+      background: #e53935;
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #f44336;
+    }
+
+    /* 班级列表 */
+    .class-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .class-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: #1E1E1E;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .class-item:hover {
+      background: #3D3D3D;
+    }
+
+    .class-item.active {
+      border: 2px solid var(--color-available);
+    }
+
+    .class-item-name {
+      font-weight: 500;
+    }
+
+    .class-item-count {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .class-item-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .class-item-actions button {
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      background: #444;
+      border: none;
+      border-radius: 4px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    /* 操作按钮组 */
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .action-buttons .btn {
+      flex: 1;
+      min-width: 100px;
+    }
   </style>
 </head>
 <body>
